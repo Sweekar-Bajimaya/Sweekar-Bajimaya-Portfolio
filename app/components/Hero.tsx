@@ -1,33 +1,41 @@
-'use client'
+"use client";
 
-import Link from 'next/link';
-import Image from 'next/image';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
-import { motion } from 'framer-motion';
-import { fadeInUp, fadeIn, scaleIn } from '../utils/animations';
+import Link from "next/link";
+import Image from "next/image";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { fadeInUp, fadeIn, scaleIn } from "../utils/animations";
 
 export default function Hero() {
   return (
     <section className="py-28">
       <div className="container max-w-7xl mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <motion.div 
+          <motion.div
             className="flex justify-center items-center mb-4"
             variants={scaleIn}
             initial="initial"
             animate="animate"
             transition={{ ...scaleIn.transition, delay: 0.2 }}
           >
-            <Image src="/Me_1.1.png" alt="Profile" width={100} height={100} className="rounded-full mb-4 w-36 h-36 object-cover ring-2 ring-primary" style={{ objectPosition: 'center 35%' }} />
+            <Image
+              src="/me2.2.png"
+              alt="Profile"
+              width={100}
+              height={100}
+              className="rounded-full mb-4 w-36 h-36 object-cover ring-2 ring-primary"
+              style={{ objectPosition: "center 35%" }}
+            />
           </motion.div>
-          <motion.h1 
+          <motion.h1
             className="text-4xl md:text-6xl font-bold mb-6"
             variants={fadeInUp}
             initial="initial"
             animate="animate"
             transition={{ ...fadeInUp.transition, delay: 0.3 }}
           >
-            Hi, I&apos;m <motion.span 
+            Hi, I&apos;m{" "}
+            <motion.span
               className="text-primary"
               variants={fadeIn}
               initial="initial"
@@ -37,14 +45,14 @@ export default function Hero() {
               Sweekar Bajimaya
             </motion.span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8"
             {...fadeInUp}
             transition={{ delay: 0.4 }}
           >
             Backend Developer | AI/ML Enthusiast
           </motion.p>
-          <motion.div 
+          <motion.div
             className="flex justify-center space-x-4 mb-8"
             variants={fadeInUp}
             initial="initial"
@@ -72,15 +80,12 @@ export default function Hero() {
               <FaLinkedin />
             </motion.a>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="flex flex-col md:flex-row justify-center gap-4"
             {...fadeInUp}
             transition={{ delay: 0.6 }}
           >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Link
                 href="/projects"
                 className="bg-primary inline-block w-full md:w-auto text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"
@@ -88,10 +93,7 @@ export default function Hero() {
                 View Projects
               </Link>
             </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Link
                 href="/contact"
                 className=" inline-block w-full bg-gray-500  md:w-auto text-gray-800 dark:text-white px-8 py-3 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
@@ -104,4 +106,4 @@ export default function Hero() {
       </div>
     </section>
   );
-} 
+}

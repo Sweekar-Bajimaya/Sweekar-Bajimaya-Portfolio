@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa'
+import Link from "next/link";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -11,10 +11,11 @@ export default function Footer() {
               Sweekar Bajimaya&trade;
             </Link>
             <p className="text-sm text-secondary mt-2">
-              © {new Date().getFullYear()} Sweekar Bajimaya. All rights reserved.
+              © {new Date().getFullYear()} Sweekar Bajimaya. All rights
+              reserved.
             </p>
           </div>
-          
+
           <div className="flex space-x-6">
             <a
               href="https://github.com/Sweekar-Bajimaya"
@@ -25,7 +26,7 @@ export default function Footer() {
               <FaGithub className="h-6 w-6" />
             </a>
             <a
-              href="https://www.linkedin.com/in/sweekar-bajimaya/"
+              href="https://www.linkedin.com/in/sweekarbajimaya/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-secondary hover:text-primary transition-colors"
@@ -36,5 +37,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
-} 
+  );
+}
