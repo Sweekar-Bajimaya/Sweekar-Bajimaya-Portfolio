@@ -62,7 +62,7 @@ export default function Hero() {
               <FaGithub />
             </motion.a>
             <motion.a
-              href="https://www.linkedin.com/in/sweekar-bajimaya/"
+              href="https://www.linkedin.com/in/sweekarbajimaya/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-2xl text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors"

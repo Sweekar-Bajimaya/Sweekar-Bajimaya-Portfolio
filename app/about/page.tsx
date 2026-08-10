@@ -119,7 +119,7 @@ export default function About() {
             variants={fadeInUp}
             {...cardHoverSmall}
           >
-            <h3 className="text-xl font-semibold mb-2">Backend Developer Trainee</h3>
+            <h3 className="text-xl font-semibold mb-2">Associate Backend Developer</h3>
             <p className="text-primary mb-2">Merojob • 2025 - Present</p>
             <ul className="text-secondary list-disc list-inside space-y-2">
               <li>Built and optimized REST APIs for Jobseeker & Employer platforms</li>
