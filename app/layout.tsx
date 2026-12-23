@@ -14,7 +14,7 @@ const serif = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Sweekar Bajimaya - Portfolio",
+  title: "Sweekar Bajimaya - Developer",
   description:
     "Sweekar Bajimaya — backend developer in Kathmandu. Django, PostgreSQL, machine learning.",
 };

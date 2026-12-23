@@ -11,7 +11,7 @@ export const work: WorkProject[] = [
     roleIcon: "db",
     period: "2025 - Present",
     summary:
-      "Nepal's jobe portal and a bridge between hiring employers and job seekers since 2009.",
+      "Nepal's job portal and a bridge between hiring employers and job seekers since 2009.",
     didTitle: "What I work on",
     did: [
       "Building and optimising REST APIs for the jobseeker and employer platforms",
