@@ -12,3 +12,17 @@ export interface Certificate {
   issueDate: string;
   credentialURL: string;
 }
+
+export interface WorkProject {
+  title: string;
+  url: string;
+  domain: string;
+  image: string; // screenshot shown inside the browser frame, e.g. "/projects/merojob.webp"
+  imageAlt: string;
+  roleLabel: string;
+  roleIcon: "db" | "code";
+  period: string;
+  summary: string;
+  didTitle: string;
+  did: string[];
+}

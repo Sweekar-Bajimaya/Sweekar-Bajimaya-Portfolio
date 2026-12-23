@@ -1,107 +1,81 @@
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { motion } from "framer-motion";
-import { fadeInUp, fadeIn, scaleIn } from "../utils/animations";
-
+import { profile } from "../contents/profile";
+import Icon from "./Icon";
 export default function Hero() {
   return (
-    <section className="py-28">
-      <div className="container max-w-7xl mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            className="flex justify-center items-center mb-4"
-            variants={scaleIn}
-            initial="initial"
-            animate="animate"
-            transition={{ ...scaleIn.transition, delay: 0.2 }}
+    <section className="hero" id="home">
+      <div>
+        <span className="badge" data-hero>
+          <i />
+          Open to new opportunities
+        </span>
+        <h1 data-hero>Hi, I&apos;m {profile.name}</h1>
+        <p className="role" data-hero>
+          <span data-role>{profile.roles[0]}</span>
+          <span className="caret" aria-hidden="true" />
+        </p>
+        <p className="bio" data-hero>
+          I build reliable REST APIs and data-heavy backends with Python and
+          Django, and I spend my free time training machine learning models on
+          real datasets.
+        </p>
+        <div className="facts" data-hero>
+          <span>
+            <Icon name="pin" />
+            Based in {profile.location}
+          </span>
+          <span>
+            <Icon name="case" />
+            Currently at Merojob
+          </span>
+        </div>
+        <div className="ctas" data-hero>
+          <a className="btn dark" href={`mailto:${profile.email}`}>
+            <Icon name="arrow" />
+            Hire Me
+          </a>
+          <a className="btn ghost" href={profile.cv} download>
+            <Icon name="download" />
+            Download CV
+          </a>
+        </div>
+        <div className="divider" data-hero />
+        <div className="follow" data-hero>
+          <span>Follow me:</span>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
           >
-            <Image
-              src="/me2.2.png"
-              alt="Profile"
-              width={100}
-              height={100}
-              className="rounded-full mb-4 w-36 h-36 object-cover ring-2 ring-primary"
-              style={{ objectPosition: "center 35%" }}
-            />
-          </motion.div>
-          <motion.h1
-            className="text-4xl md:text-6xl font-bold mb-6"
-            variants={fadeInUp}
-            initial="initial"
-            animate="animate"
-            transition={{ ...fadeInUp.transition, delay: 0.3 }}
+            <Icon name="github" />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
           >
-            Hi, I&apos;m{" "}
-            <motion.span
-              className="text-primary"
-              variants={fadeIn}
-              initial="initial"
-              animate="animate"
-              transition={{ ...fadeIn.transition, delay: 0.8 }}
-            >
-              Sweekar Bajimaya
-            </motion.span>
-          </motion.h1>
-          <motion.p
-            className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8"
-            {...fadeInUp}
-            transition={{ delay: 0.4 }}
-          >
-            Backend Developer | AI/ML Enthusiast
-          </motion.p>
-          <motion.div
-            className="flex justify-center space-x-4 mb-8"
-            variants={fadeInUp}
-            initial="initial"
-            animate="animate"
-            transition={{ ...fadeInUp.transition, delay: 0.5 }}
-          >
-            <motion.a
-              href="https://github.com/Sweekar-Bajimaya"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors"
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <FaGithub />
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/sweekarbajimaya/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors"
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <FaLinkedin />
-            </motion.a>
-          </motion.div>
-          <motion.div
-            className="flex flex-col md:flex-row justify-center gap-4"
-            {...fadeInUp}
-            transition={{ delay: 0.6 }}
-          >
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link
-                href="/projects"
-                className="bg-primary inline-block w-full md:w-auto text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"
-              >
-                View Projects
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link
-                href="/contact"
-                className=" inline-block w-full bg-gray-500  md:w-auto text-gray-800 dark:text-white px-8 py-3 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-              >
-                Contact Me
-              </Link>
-            </motion.div>
-          </motion.div>
+            <Icon name="linkedin" />
+          </a>
+          <a href={`mailto:${profile.email}`} aria-label="Email">
+            <Icon name="mail" />
+          </a>
+        </div>
+      </div>
+      <div className="photo" data-hero>
+        <div className="frame">
+          <Image
+            src="/me2.2.png"
+            alt={`Portrait of ${profile.name}`}
+            fill
+            priority
+            sizes="(max-width: 900px) 340px, 420px"
+          />
+        </div>
+        <div className="tag">
+          <b>Associate Backend Dev</b>
+          <span>Merojob · since 2025</span>
         </div>
       </div>
     </section>

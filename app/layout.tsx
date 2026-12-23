@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "./context/ThemeContext";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
+  variable: "--font-schibsted",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const serif = Playfair_Display({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
 });
 
 export const metadata: Metadata = {
   title: "Sweekar Bajimaya - Portfolio",
-  description: "Sweekar Bajimaya's portfolio website to showcase projects and skills.",
+  description:
+    "Sweekar Bajimaya — backend developer in Kathmandu. Django, PostgreSQL, machine learning.",
 };
 
 export default function RootLayout({
@@ -26,16 +25,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-    <body className={`bg-white transition-colors dark:bg-gray-900 dark:text-white ${geistSans.variable} ${geistMono.variable}`}>
-        <ThemeProvider>
-          <Navbar />
-          <main className="min-h-screen pt-24">
-            {children}
-          </main>
-          <Footer />
-        </ThemeProvider>
-      </body>
+    <html
+      lang="en"
+      className={`${sans.variable} ${serif.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Adds .js before first paint so [data-hero] can start hidden without a flash.
+        If JavaScript is off, the class is never added and everything stays visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

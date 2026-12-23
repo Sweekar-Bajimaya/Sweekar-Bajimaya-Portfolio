@@ -1,46 +1,41 @@
 import { Project } from "../types";
 
+const GITHUB = "https://github.com/Sweekar-Bajimaya";
+
 export const projects: Project[] = [
   {
-    title: "Movie Recommendation System",
-    description: "A content-based and genre-based movie recommendation system.",
-    technologies: ["Python", "Streamlit", "SerpAPI"],
-    githubLink:
-      "https://github.com/Sweekar-Bajimaya/Brain-Tumor-Classification",
-    image: "/projects/Project5.webp",
-  },
-  {
-    title: "Customer Segmentation of shopping mall",
-    description:
-      "An unsupervised machine learning project that segments customers based on their purchasing behavior using K-Means clustering.",
-    technologies: ["Python", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn"],
-    githubLink:
-      "https://github.com/Sweekar-Bajimaya/Customer-Segmentation-With-K-Means-Clustering",
-    image: "/projects/Project6.webp",
-  },
-  {
-    title: "Brain Tumor Classification",
-    description:
-      "A deep learning project for classifying brain tumors using MRI images.",
-    technologies: ["Python", "TensorFlow", "Keras", "ResNet50"],
-    githubLink:
-      "https://github.com/Sweekar-Bajimaya/Brain-Tumor-Classification",
-    image: "/projects/Project2.webp",
-  },
-  {
-    title: "ServiceBuddy - Appointment Management System",
-    description:
-      "A full-stack web application for managing service appointments.",
+    title: "ServiceBuddy",
+    description: "Full-stack appointment management for service providers.",
     technologies: ["React", "Django", "Redis", "Socket", "MongoDB"],
-    githubLink: "https://github.com/Sweekar-Bajimaya/ServiceBuddy",
+    githubLink: `${GITHUB}/ServiceBuddy`,
     image: "/projects/Project1.webp",
   },
   {
-    title: "Farmket – E-commerce Platform for Farm Products",
-    description:
-      "A full-stack e-commerce web application for buying and selling farm products.",
-    technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-    githubLink: "https://github.com",
+    title: "Brain Tumor Classification",
+    description: "MRI scan classification with a fine-tuned ResNet50.",
+    technologies: ["Python", "TensorFlow", "Keras", "ResNet50"],
+    githubLink: `${GITHUB}/Brain-Tumor-Classification`,
+    image: "/projects/Project2.webp",
+  },
+  {
+    title: "Customer Segmentation",
+    description: "K-Means clustering of shoppers by purchasing behaviour.",
+    technologies: ["Pandas", "Scikit-learn", "Seaborn"],
+    githubLink: `${GITHUB}/Customer-Segmentation-With-K-Means-Clustering`,
+    image: "/projects/Project6.webp",
+  },
+  {
+    title: "Movie Recommender",
+    description: "Content- and genre-based movie recommendations.",
+    technologies: ["Python", "Streamlit", "SerpAPI"],
+    githubLink: GITHUB, // TODO: put the real repo URL (it pointed to Brain-Tumor-Classification before)
+    image: "/projects/Project5.webp",
+  },
+  {
+    title: "Farmket",
+    description: "E-commerce marketplace for farm products.",
+    technologies: ["PHP", "MySQL", "JavaScript"],
+    githubLink: GITHUB, // TODO: put the real repo URL (it was just https://github.com before)
     image: "/projects/Project4.webp",
   },
 ];
