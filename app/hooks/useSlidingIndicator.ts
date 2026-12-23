@@ -53,5 +53,5 @@ export function useSlidingIndicator(
     window.addEventListener("resize", remeasure);
     document.fonts.ready.then(remeasure);
     return () => window.removeEventListener("resize", remeasure);
-  });
+  }, [container, indicator, activeSelector]);
 }
